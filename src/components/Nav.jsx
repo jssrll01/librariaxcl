@@ -4,7 +4,7 @@ import { House, Library, Layers, Clock, Star, History, ArrowDownUp, Settings, El
 export const LINKS = [
   ['', 'Home', House], ['library', 'Library', Library], ['collections', 'Collections', Layers],
   ['recent', 'Recent', Clock], ['favorites', 'Favorites', Star], ['history', 'History', History],
-  ['backup', 'Import and export', ArrowDownUp], ['settings', 'Settings', Settings]
+  ['settings', 'Settings', Settings]
 ]
 
 export default function Nav({ current }) {

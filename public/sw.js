@@ -32,7 +32,7 @@ self.addEventListener('install', (event) => event.waitUntil(precache()))
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()))
 self.addEventListener('fetch', (event) => {
   const { request } = event
-  if (request.method === 'GET' && new URL(request.url).origin === self.location.origin) {
+  if (request.method === 'GET' && !/\/library\/.*\.(json|txt|md)/.test(request.url) && new URL(request.url).origin === self.location.origin) {
     event.respondWith(respond(request))
   }
 })

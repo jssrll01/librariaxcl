@@ -2,3 +2,4 @@ node_modules/
 dist/
 *.bak
 .env
+public/library/manifest.json
