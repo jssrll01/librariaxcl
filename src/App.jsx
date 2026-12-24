@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import Nav from './components/Nav.jsx'
+import Skeleton from './components/Skeleton.jsx'
 import { useHashRoute } from './hooks/useHashRoute.js'
 import { loadLibrary } from './storage/content.js'
 import { loadMe, saveMe } from './storage/me.js'
@@ -35,7 +36,7 @@ export default function App() {
   }, [theme, motion, cover])
 
   function screen() {
-    if (!books || !me) return <p role="status">{error || 'Opening your library'}</p>
+    if (!books || !me) return error ? <p role="alert">{error}</p> : <Skeleton page={page} />
     const book = books.find((b) => b.id === id)
     if (page === 'book' && book) return <Book book={book} me={me} update={update} />
     if (page === 'read' && book) return <Reader key={id} book={book} pageId={sub} me={me} update={update} />

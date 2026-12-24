@@ -179,3 +179,16 @@ body:has(dialog[open]) { overflow: hidden; }
 .sample { margin: 12px 0; padding: 16px; background: var(--card); border-left: 4px solid var(--bronze); }
 .leaf.still { animation: none; }
 :root[data-motion="off"] * { animation: none !important; transition: none !important; }
+
+/* skeleton */
+.bone { display: block; background: var(--line); border-radius: 8px; animation: pulse 900ms ease-in-out infinite alternate; }
+.bone.title { width: 55%; height: 38px; }
+.bone.line { height: 14px; margin-top: 16px; }
+.bone.line:nth-child(3n) { width: 85%; }
+.bone.line:last-child { width: 60%; }
+.bone.cover { width: 100%; }
+.bone.field { height: 44px; margin-top: 16px; }
+.bone.box { height: 150px; margin-top: 24px; border-radius: 16px; }
+.sk-narrow { max-width: 640px; margin: 0 auto; }
+.details-cover { width: min(220px, 60vw); }
+.bone.cover { aspect-ratio: 2 / 3; }

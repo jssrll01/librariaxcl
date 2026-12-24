@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { loadPage } from '../storage/content.js'
+import { Lines } from '../components/Skeleton.jsx'
 
 export default function Reader({ book, pageId, me, update }) {
   const wanted = pageId || me.history.find((h) => h.bookId === book.id)?.pageId
@@ -38,7 +39,7 @@ export default function Reader({ book, pageId, me, update }) {
       </button>
       <article key={page.id} className={turn ? 'leaf' : 'leaf still'} style={{ fontSize: size, lineHeight: line, fontFamily: `var(--${font})` }}>
         <h2>{page.title}</h2>
-        <div className="text">{data.url === page.url ? data.text : 'Loading'}</div>
+        {data.url === page.url ? <div className="text">{data.text}</div> : <div role="status" aria-label="Loading page"><Lines count={8} /></div>}
       </article>
       <div className="bar">
         <button type="button" className="btn" disabled={index === 0} onClick={() => go(index - 1)}>Previous</button>
