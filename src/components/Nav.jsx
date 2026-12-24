@@ -1,8 +1,9 @@
 import { useRef } from 'react'
-import { House, Library, Layers, Clock, Star, History, ArrowDownUp, Settings, Ellipsis } from 'lucide-react'
+import ShelfIcon from './ShelfIcon.jsx'
+import { House, Layers, Clock, Star, History, ArrowDownUp, Settings, Ellipsis } from 'lucide-react'
 
 export const LINKS = [
-  ['', 'Home', House], ['library', 'Library', Library], ['collections', 'Collections', Layers],
+  ['', 'Home', House], ['library', 'Library', ShelfIcon], ['collections', 'Collections', Layers],
   ['recent', 'Recent', Clock], ['favorites', 'Favorites', Star], ['history', 'History', History],
   ['settings', 'Settings', Settings]
 ]
@@ -17,7 +18,7 @@ export default function Nav({ current }) {
   )
   return (
     <>
-      <nav className="side" aria-label="Main"><strong>Libraria</strong>{LINKS.map(item)}</nav>
+      <nav className="side" aria-label="Main"><strong><ShelfIcon size={28} />Libraria</strong>{LINKS.map(item)}</nav>
       <nav className="tabbar" aria-label="Main">
         {LINKS.slice(0, 4).map(item)}
         <button type="button" className="nav-item" onClick={() => sheet.current.showModal()}>

@@ -29,11 +29,9 @@ export function Browse({ view, books, me }) {
       </>
     )
   }
-  const last = me.history.find((h) => books.some((b) => b.id === h.bookId))
   return (
     <>
       <h1>Your library</h1>
-      {last && <a className="btn primary" href={`#/read/${encodeURIComponent(last.bookId)}`}>Continue reading</a>}
       <Grid books={books} />
     </>
   )
@@ -75,20 +73,4 @@ export function Activity({ kind, books, me }) {
     return <><h1>Favorites</h1><Grid books={books.filter((b) => me.favorites.includes(b.id))} empty="No favorites yet." /><h2 className="section">Bookmarks</h2>{rows(me.marks)}</>
   }
   return <><h1>Reading history</h1>{me.history.length ? rows(me.history) : <p>Nothing read yet.</p>}</>
-}
-
-export function Settings({ me, update }) {
-  const set = (name, value) => update((m) => ({ prefs: { ...m.prefs, [name]: value } }))
-  const range = (name, label, min, max, step) => (
-    <label>{label}: {me.prefs[name]}<input type="range" min={min} max={max} step={step} value={me.prefs[name]} onChange={(e) => set(name, Number(e.target.value))} /></label>
-  )
-  return (
-    <div className="form">
-      <h1>Settings</h1>
-      <label>Font<select value={me.prefs.font} onChange={(e) => set('font', e.target.value)}>
-        <option value="serif">Serif</option><option value="sans">Sans serif</option>
-      </select></label>
-      {range('size', 'Font size', 16, 28, 1)}{range('line', 'Line spacing', 1.4, 2.2, 0.05)}{range('width', 'Page width', 480, 820, 20)}
-    </div>
-  )
 }

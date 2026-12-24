@@ -27,16 +27,16 @@ export default function Reader({ book, pageId, me, update }) {
   })
 
   if (!page) return <p>This book has no pages yet.</p>
-  const { font, size, line, width } = me.prefs
+  const { font, size, line, width, progress, turn } = me.prefs
   return (
     <div className="reader" style={{ maxWidth: width }}>
       <p><a href={`#/book/${encodeURIComponent(book.id)}`}>{book.title}</a></p>
-      <div className="progress"><span style={{ transform: `scaleX(${(index + 1) / book.pages.length})` }} /></div>
+      {progress && <div className="progress"><span style={{ transform: `scaleX(${(index + 1) / book.pages.length})` }} /></div>}
       <button type="button" className="btn" aria-pressed={marked}
         onClick={() => update((m) => ({ marks: marked ? m.marks.filter((r) => !same(r)) : [...m.marks, { bookId: book.id, pageId: page.id }] }))}>
         {marked ? 'Remove bookmark' : 'Bookmark'}
       </button>
-      <article key={page.id} className="leaf" style={{ fontSize: size, lineHeight: line, fontFamily: `var(--${font})` }}>
+      <article key={page.id} className={turn ? 'leaf' : 'leaf still'} style={{ fontSize: size, lineHeight: line, fontFamily: `var(--${font})` }}>
         <h2>{page.title}</h2>
         <div className="text">{data.url === page.url ? data.text : 'Loading'}</div>
       </article>

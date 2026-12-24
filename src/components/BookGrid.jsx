@@ -5,10 +5,8 @@ export default function BookGrid({ books }) {
     <ul className="grid">
       {books.map((book, index) => (
         <li key={book.id} style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}>
-          <a className="book" href={`#/book/${book.id}`}>
+          <a className="book" href={`#/book/${book.id}`} aria-label={`${book.title} by ${book.author || 'No author'}`}>
             <BookCover book={book} />
-            <strong>{book.title}</strong>
-            <span>{book.author || 'No author'}</span>
           </a>
         </li>
       ))}

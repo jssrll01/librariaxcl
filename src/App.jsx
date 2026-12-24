@@ -3,7 +3,8 @@ import Nav from './components/Nav.jsx'
 import { useHashRoute } from './hooks/useHashRoute.js'
 import { loadLibrary } from './storage/content.js'
 import { loadMe, saveMe } from './storage/me.js'
-import { Browse, Book, Activity, Settings } from './screens/Screens.jsx'
+import { Browse, Book, Activity } from './screens/Screens.jsx'
+import Settings from './screens/Settings.jsx'
 import Reader from './screens/Reader.jsx'
 
 export default function App() {
@@ -17,6 +18,21 @@ export default function App() {
   }, [])
   useEffect(() => { if (me) saveMe(me).catch((e) => setError(e.message)) }, [me])
   const update = useCallback((change) => setMe((old) => ({ ...old, ...change(old) })), [])
+  const { theme, motion, cover } = me?.prefs ?? {}
+  useEffect(() => {
+    if (!theme) return
+    const dark = window.matchMedia('(prefers-color-scheme: dark)')
+    const apply = () => {
+      const root = document.documentElement
+      root.dataset.theme = theme === 'auto' ? (dark.matches ? 'dark' : 'light') : theme
+      root.dataset.motion = motion ? 'on' : 'off'
+      root.dataset.cover = cover
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(root).getPropertyValue('--paper').trim())
+    }
+    apply()
+    dark.addEventListener('change', apply)
+    return () => dark.removeEventListener('change', apply)
+  }, [theme, motion, cover])
 
   function screen() {
     if (!books || !me) return <p role="status">{error || 'Opening your library'}</p>
