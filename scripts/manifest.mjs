@@ -19,7 +19,7 @@ const books = readdirSync(dir, { withFileTypes: true })
     const pages = list(`${base}/pages`).filter((f) => /\.(txt|md)$/i.test(f)).map((file, i) => {
       const id = file.replace(/\.\w+$/, '')
       const words = id.replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' ')
-      return { id, title: words ? words[0].toUpperCase() + words.slice(1) : `Page ${i + 1}`, url: link(`${base}/pages/${file}`) }
+      return { id, title: words ? (words[0].toUpperCase() + words.slice(1)).replace(/\bi\b/g, 'I') : `Page ${i + 1}`, url: link(`${base}/pages/${file}`) }
     })
     return { author: '', genre: '', description: '', color: '#6b4a2b', ...info, id: name,
       cover: cover ? link(`${base}/assets/${cover}`) : '', pages }
