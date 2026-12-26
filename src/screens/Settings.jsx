@@ -1,13 +1,9 @@
 import { useState } from 'react'
 import { defaultPrefs } from '../storage/me.js'
 import { useInstall } from '../utils/install.js'
+import { exportBackup, parseBackup } from '../utils/backup.js'
 
-export default function Settings({ me, update }) {
-  const [armed, setArmed] = useState('')
-  const { installed, install } = useInstall()
-  const p = me.prefs
-  const set = (name, value) => update((m) => ({ prefs: { ...m.prefs, [name]: value } }))
-
+function controls(p, set) {
   const choice = (name, label, options) => (
     <div className="row" role="group" aria-label={label}>
       <span>{label}</span>
@@ -26,6 +22,42 @@ export default function Settings({ me, update }) {
   const toggle = (name, label) => (
     <label className="row">{label}<input type="checkbox" checked={p[name]} onChange={(e) => set(name, e.target.checked)} /></label>
   )
+  return { choice, range, toggle }
+}
+
+const setter = (update) => (name, value) => update((m) => ({ prefs: { ...m.prefs, [name]: value } }))
+const THEMES = [['light', 'Light'], ['sepia', 'Sepia'], ['dark', 'Dark'], ['auto', 'Auto']]
+
+export function ReadingControls({ me, update }) {
+  const { choice, range } = controls(me.prefs, setter(update))
+  return (
+    <>
+      {choice('theme', 'Theme', THEMES)}
+      {choice('font', 'Font', [['serif', 'Serif'], ['sans', 'Sans']])}
+      {range('size', 'Font size', 16, 28, 1)}
+      {range('line', 'Line spacing', 1.4, 2.2, 0.05)}
+    </>
+  )
+}
+
+export default function Settings({ me, update }) {
+  const [armed, setArmed] = useState('')
+  const [message, setMessage] = useState('')
+  const { installed, install } = useInstall()
+  const p = me.prefs
+  const { choice, range, toggle } = controls(p, setter(update))
+  const restore = async (e) => {
+    const file = e.target.files[0]
+    e.target.value = ''
+    if (!file) return
+    try {
+      const saved = await parseBackup(file, defaultPrefs)
+      update(() => saved)
+      setMessage('Backup restored.')
+    } catch (error) {
+      setMessage(error.message)
+    }
+  }
   const danger = (key, label, change) => (
     <div className="row">
       <span>{label}</span>
@@ -41,7 +73,7 @@ export default function Settings({ me, update }) {
       <h1>Settings</h1>
       <h2>Appearance</h2>
       <div className="group">
-        {choice('theme', 'Theme', [['light', 'Light'], ['sepia', 'Sepia'], ['dark', 'Dark'], ['auto', 'Auto']])}
+        {choice('theme', 'Theme', THEMES)}
         {choice('cover', 'Cover size', [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']])}
         {toggle('motion', 'Animations')}
       </div>
@@ -67,7 +99,16 @@ export default function Settings({ me, update }) {
       </div>
       <h2>Your data</h2>
       <div className="group">
-        {danger('history', 'Reading history', { history: [] })}
+        <div className="row">
+          <span>Back up or move your shelf</span>
+          <div className="choices">
+            <button type="button" className="btn" onClick={() => exportBackup(me)}>Export</button>
+            <label className="btn">Restore<input className="sr" type="file" accept="application/json,.json" onChange={restore} /></label>
+          </div>
+          {message && <p role="status">{message}</p>}
+        </div>
+        {danger('history', 'Reading history and progress', { history: [], read: {} })}
+        {danger('notes', 'Notes', { notes: [] })}
         {danger('marks', 'Bookmarks', { marks: [] })}
         {danger('prefs', 'Settings back to default', { prefs: defaultPrefs })}
       </div>

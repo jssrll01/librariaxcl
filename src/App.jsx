@@ -4,7 +4,10 @@ import Skeleton from './components/Skeleton.jsx'
 import { useHashRoute } from './hooks/useHashRoute.js'
 import { loadLibrary } from './storage/content.js'
 import { loadMe, saveMe } from './storage/me.js'
-import { Browse, Book, Activity } from './screens/Screens.jsx'
+import Home from './screens/Home.jsx'
+import Catalog from './screens/Catalog.jsx'
+import Book from './screens/Book.jsx'
+import Shelf from './screens/Shelf.jsx'
 import Settings from './screens/Settings.jsx'
 import Reader from './screens/Reader.jsx'
 
@@ -40,16 +43,18 @@ export default function App() {
     const book = books.find((b) => b.id === id)
     if (page === 'book' && book) return <Book book={book} me={me} update={update} />
     if (page === 'read' && book) return <Reader key={id} book={book} pageId={sub} me={me} update={update} />
-    if (['', 'library', 'collections'].includes(page)) return <Browse key={page} view={page} books={books} me={me} />
-    if (['recent', 'favorites', 'history'].includes(page)) return <Activity kind={page} books={books} me={me} />
+    if (page === '') return <Home books={books} me={me} />
+    if (['library', 'collections'].includes(page)) return <Catalog books={books} me={me} />
+    if (['shelf', 'recent', 'favorites', 'history'].includes(page)) return <Shelf tab={page === 'shelf' ? id : page} books={books} me={me} />
     if (page === 'settings') return <Settings me={me} update={update} />
     return <p>Not found. <a href="#/">Go home</a></p>
   }
 
+  const section = { book: 'library', read: 'library', collections: 'library', recent: 'shelf', favorites: 'shelf', history: 'shelf' }[page] ?? page
   return (
     <>
-      <Nav current={['book', 'read'].includes(page) ? 'library' : page} />
-      <main className="main"><div className="view" key={`${page}/${id}`}>{screen()}</div></main>
+      <Nav current={section} />
+      <main className={page === 'read' ? 'main reading' : 'main'}><div className="view" key={page === 'shelf' ? page : `${page}/${id}`}>{screen()}</div></main>
     </>
   )
 }

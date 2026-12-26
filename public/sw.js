@@ -1,4 +1,4 @@
-const CACHE = 'libraria-v2'
+const CACHE = 'libraria-v3'
 
 async function precache() {
   const cache = await caches.open(CACHE)
