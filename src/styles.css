@@ -134,10 +134,8 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* brand icon */
 .shelficon { overflow: visible; flex: none; }
-.shelficon .tilt { transform-box: fill-box; transform-origin: bottom left; animation: lean 4s ease-in-out infinite; }
-.shelficon .drop { animation: drop 4s ease-in-out infinite; }
-@keyframes lean { 0%, 60%, 100% { transform: rotate(0); } 72%, 84% { transform: rotate(-16deg); } }
-@keyframes drop { 0%, 30%, 100% { transform: translateY(0); } 40% { transform: translateY(-2px); } 50% { transform: translateY(0); } }
+.shelficon .tilt { transform-box: fill-box; transform-origin: bottom right; animation: lean 4s ease-in-out infinite; }
+@keyframes lean { 0%, 60%, 100% { transform: rotate(0); } 72%, 84% { transform: rotate(10deg); } }
 
 /* skeleton */
 .bone { display: block; background: var(--line); border-radius: 8px; animation: pulse 900ms ease-in-out infinite alternate; }
