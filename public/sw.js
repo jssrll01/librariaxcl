@@ -1,4 +1,4 @@
-const CACHE = 'libraria-v4'
+const CACHE = 'libraria-v5'
 
 async function precache() {
   const cache = await caches.open(CACHE)
@@ -6,7 +6,7 @@ async function precache() {
   if (!page.ok) throw new Error('Could not load the app for offline use.')
   const html = await page.clone().text()
   const assets = [...html.matchAll(/(?:src|href)="([^"]*\/assets\/[^"]+)"/g)].map((m) => m[1])
-  await cache.addAll([...assets, './icon.svg', './manifest.webmanifest', './icon-192.png', './icon-512.png'])
+  await cache.addAll([...assets, './icon.svg?v=2', './manifest.webmanifest', './icon-192.png?v=2', './icon-512.png?v=2'])
   await cache.put('./', page)
 }
 
